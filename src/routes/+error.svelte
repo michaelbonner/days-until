@@ -1,6 +1,6 @@
 <script>
-	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
+	import { resolve } from '$app/paths';
 
 	import { jsonLdScript, websiteId } from '#lib/structuredData.ts';
 
@@ -16,103 +16,110 @@
 
 <svelte:head>
 	<title>{title}</title>
+	<meta name="robots" content="noindex" />
 	<!-- JSON-LD contains only the fixed error title, with HTML characters escaped. -->
 	<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 	{@html structuredDataScript}
 </svelte:head>
 
-<div class="text-center">
-	<div
-		class="text-malibu-800 mx-auto flex size-16 items-center justify-center rounded-full border bg-white"
-	>
-		<svg
-			class="size-7"
-			stroke="currentColor"
-			fill="none"
-			stroke-width="1.5"
-			viewBox="0 0 24 24"
-			aria-hidden="true"
-			xmlns="http://www.w3.org/2000/svg"
-		>
-			{#if isNotFound}
-				<path
-					stroke-linecap="round"
-					stroke-linejoin="round"
-					d="M21 21l-4.35-4.35M10 18a8 8 0 100-16 8 8 0 000 16z"
-				/>
-			{:else}
-				<path
-					stroke-linecap="round"
-					stroke-linejoin="round"
-					d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"
-				/>
-			{/if}
-		</svg>
-	</div>
-
-	<p class="mt-8 text-sm font-medium text-slate-600">{page.status}</p>
-
-	<h1 class="mt-2 text-3xl font-black lg:text-4xl">
-		{#if isNotFound}
-			Page not found
-		{:else if page.status === 500}
-			Something went wrong
-		{:else}
-			An error occurred
-		{/if}
-	</h1>
-
-	<p class="prose mx-auto mt-4 max-w-md">
-		{#if isNotFound}
-			The page you&apos;re looking for doesn&apos;t exist or may have been moved to a different URL.
-		{:else if page.error?.message}
-			{page.error.message}
-		{:else}
-			We ran into an unexpected problem. Please try again in a moment.
-		{/if}
-	</p>
-
-	<div class="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-		<button
-			class="bg-malibu-800 hover:bg-malibu-900 inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-white sm:w-auto"
-			onclick={() => {
-				// eslint-disable-next-line svelte/no-navigation-without-resolve
-				goto('/');
-			}}
-		>
-			<svg
-				class="size-4"
-				stroke="currentColor"
-				fill="none"
-				stroke-width="2"
-				viewBox="0 0 24 24"
-				aria-hidden="true"
-				xmlns="http://www.w3.org/2000/svg"
+<div class="site-shell">
+	<header class="site-header">
+		<a href={resolve('/')} class="wordmark" aria-label="Days Until home">
+			<span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>days until<span
+				class="brand-dot"
 			>
-				<path
-					stroke-linecap="round"
-					stroke-linejoin="round"
-					d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h4v-6h4v6h4a1 1 0 001-1V10"
-				/>
-			</svg>
-			Back to home
-		</button>
-		<button
-			class="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 sm:w-auto"
-			onclick={() => history.back()}
-		>
-			<svg
-				class="size-4"
-				stroke="currentColor"
-				fill="none"
-				stroke-width="2"
-				viewBox="0 0 24 24"
-				aria-hidden="true"
-				xmlns="http://www.w3.org/2000/svg"
-			>
-				<path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7 7-7M3 12h18" />
-			</svg>
-			Go back
-		</button>
-	</div>
+				.
+			</span>
+		</a>
+	</header>
+	<main>
+		<section class="countdown" aria-labelledby="error-title">
+			<div class="countdown-main error-main">
+				<p class="error-eyebrow"><span class="status-dot"></span>ERROR {page.status}</p>
+				<p class="count-number" aria-hidden="true">
+					{page.status}<span class="number-dot">.</span>
+				</p>
+				<p class="error-caption">
+					{isNotFound ? 'This date isn’t on our calendar.' : 'Our calendar hit a snag.'}
+				</p>
+			</div>
+			<div class="countdown-controls">
+				<h1 id="error-title" class="error-title">
+					{#if isNotFound}
+						Page not found
+					{:else if page.status === 500}
+						Something went wrong
+					{:else}
+						An error occurred
+					{/if}
+				</h1>
+				<p class="error-message">
+					{#if isNotFound}
+						The page you’re looking for doesn’t exist or may have moved.
+					{:else if page.error?.message}
+						{page.error.message}
+					{:else}
+						We ran into an unexpected problem. Please try again in a moment.
+					{/if}
+				</p>
+				<a class="share-button" href={resolve('/')}>Back to today’s countdown<span>→</span></a>
+				<button class="error-back" type="button" onclick={() => history.back()}>Go back</button>
+			</div>
+		</section>
+	</main>
+	<footer>
+		<span>By <a href="https://michaelbonner.dev">Michael Bonner</a></span>
+	</footer>
 </div>
+
+<style>
+	.error-main {
+		padding-bottom: 36px;
+	}
+	.error-eyebrow {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		font-size: 10px;
+		font-weight: 700;
+		letter-spacing: 1.9px;
+		color: #5c6350;
+	}
+	.error-caption {
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: 24px;
+		letter-spacing: -0.6px;
+		color: #4f5a40;
+	}
+	.error-title {
+		font-size: 30px;
+		letter-spacing: -0.8px;
+		margin: 0 0 10px;
+	}
+	.error-message {
+		color: #5f6354;
+		font-size: 14px;
+		line-height: 1.6;
+		margin-bottom: 28px;
+		overflow-wrap: anywhere;
+	}
+	.share-button {
+		text-decoration: none;
+	}
+	.error-back {
+		margin-top: 12px;
+		padding: 12px 14px;
+		border: 1px solid #d9dccf;
+		border-radius: 6px;
+		background: transparent;
+		color: #333a2a;
+		font-size: 12px;
+		transition: background 0.2s;
+	}
+	.error-back:hover {
+		background: #f2f3ec;
+	}
+	footer {
+		color: #6f7363;
+	}
+</style>

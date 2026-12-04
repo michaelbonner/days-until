@@ -13,10 +13,6 @@
 	font-weight: 700;
 	font-display: swap;
 }
-@theme {
-	--color-malibu-800: #436954;
-	--color-malibu-900: #263f32;
-}
 :root {
 	font-family: Lato, sans-serif;
 	color: #292c25;
