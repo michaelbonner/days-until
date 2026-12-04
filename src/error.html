@@ -11,16 +11,26 @@
 		<script type="application/ld+json">
 			{
 				"@context": "https://schema.org",
-				"@type": "WebSite",
-				"@id": "https://days-until.michaelbonner.dev/#website",
-				"name": "Days Until",
-				"url": "https://days-until.michaelbonner.dev/",
-				"inLanguage": "en",
-				"author": {
-					"@type": "Person",
-					"name": "Michael Bonner",
-					"url": "https://michaelbonner.dev"
-				}
+				"@graph": [
+					{
+						"@type": "WebSite",
+						"@id": "https://days-until.michaelbonner.dev/#website",
+						"name": "Days Until",
+						"url": "https://days-until.michaelbonner.dev/",
+						"inLanguage": "en",
+						"author": {
+							"@type": "Person",
+							"name": "Michael Bonner",
+							"url": "https://michaelbonner.dev"
+						}
+					},
+					{
+						"@type": "WebPage",
+						"name": "Error %sveltekit.status% | Days Until",
+						"inLanguage": "en",
+						"isPartOf": { "@id": "https://days-until.michaelbonner.dev/#website" }
+					}
+				]
 			}
 		</script>
 		<style>

@@ -15,16 +15,25 @@
 	const today = new Date();
 	const interestingDates = getInterestingDates();
 	const queryStringDateString = page.url.searchParams.get('date');
-	const queryStringDate =
-		queryStringDateString && isValid(parse(queryStringDateString, 'yyyy-MM-dd', today))
-			? queryStringDateString
-			: '';
+	const parsedQueryDate = parse(queryStringDateString ?? '', 'yyyy-MM-dd', today);
+	// Normalized so the canonical URL, og:image endpoint and date input all get yyyy-MM-dd (e.g. 2030-1-5 → 2030-01-05).
+	const queryStringDate = isValid(parsedQueryDate) ? format(parsedQueryDate, 'yyyy-MM-dd') : '';
 	let showInvalidDateAlert = $state(Boolean(queryStringDateString && !queryStringDate));
-	let selectedDay = $state(
-		queryStringDate || format(interestingDates[0].date ?? today, 'yyyy-MM-dd')
-	);
+	const initialDay = queryStringDate || format(interestingDates[0].date ?? today, 'yyyy-MM-dd');
+	let selectedDay = $state(initialDay);
+	/** @param {string} day yyyy-MM-dd */
+	const describeDay = (day) => {
+		const date = parse(day, 'yyyy-MM-dd', today);
+		const name =
+			interestingDates.find((d) => d.date && isSameDay(d.date, date))?.name ??
+			format(date, 'MM/dd/yyyy');
+		const direction = differenceInCalendarDays(date, today) < 0 ? 'since' : 'until';
+		return {
+			title: `Days ${direction} ${name}`,
+			description: `Find out how many days ${direction} ${name}. Or enter your target date and the display below will tell you how many days away your date is.`
+		};
+	};
 	const selectedDate = $derived(parse(selectedDay, 'yyyy-MM-dd', today));
-	const selectedDateFormatted = $derived(format(selectedDate, 'MM/dd/yyyy'));
 	const daysUntilSelectedDate = $derived(differenceInCalendarDays(selectedDate, today));
 	const selectedInterestingDate = $derived(
 		interestingDates.find((date) => date.date && isSameDay(date.date, selectedDate))
@@ -36,45 +45,41 @@
 	const absoluteValueOfBusinessDaysUntil = $derived(
 		new Intl.NumberFormat().format(Math.abs(differenceInBusinessDays(selectedDate, today)))
 	);
-	const selectedName = $derived(selectedInterestingDate?.name ?? selectedDateFormatted);
-	const pageTitle = $derived(`Days ${sinceOrUntil} ${selectedName}`);
-	const pageDescription = $derived(
-		`Find out how many days ${sinceOrUntil} ${selectedName}. Or enter your target date and the display below will tell you how many days away your date is.`
-	);
+	const pageMeta = $derived(describeDay(selectedDay));
+	// JSON-LD describes the URL (canonical + og:image), not later in-page date picks.
+	const urlMeta = describeDay(initialDay);
 	const dateQuery = queryStringDate ? `?date=${queryStringDate}` : '';
 	const canonicalUrl = `${siteUrl}${dateQuery}`;
 	const ogImageUrl = `${siteUrl}og${dateQuery}`;
-	const structuredDataScript = $derived(
-		jsonLdScript({
-			'@graph': [
-				{
-					'@type': 'WebPage',
-					'@id': `${canonicalUrl}#webpage`,
-					url: canonicalUrl,
-					name: pageTitle,
-					description: pageDescription,
-					inLanguage: 'en',
-					isPartOf: { '@id': websiteId },
-					mainEntity: { '@id': `${siteUrl}#app` },
-					primaryImageOfPage: { '@type': 'ImageObject', url: ogImageUrl, width: 1200, height: 630 }
-				},
-				{
-					'@type': 'WebApplication',
-					'@id': `${siteUrl}#app`,
-					name: 'Days Until',
-					url: siteUrl,
-					description:
-						'Calculate calendar days and business days until or since a date, choose upcoming holidays, and share a countdown link.',
-					applicationCategory: 'UtilitiesApplication',
-					operatingSystem: 'Any',
-					isAccessibleForFree: true,
-					isPartOf: { '@id': websiteId },
-					image: `${siteUrl}og-image.jpg`,
-					author
-				}
-			]
-		})
-	);
+	const structuredDataScript = jsonLdScript({
+		'@graph': [
+			{
+				'@type': 'WebPage',
+				'@id': `${canonicalUrl}#webpage`,
+				url: canonicalUrl,
+				name: urlMeta.title,
+				description: urlMeta.description,
+				inLanguage: 'en',
+				isPartOf: { '@id': websiteId },
+				mainEntity: { '@id': `${siteUrl}#app` },
+				primaryImageOfPage: { '@type': 'ImageObject', url: ogImageUrl, width: 1200, height: 630 }
+			},
+			{
+				'@type': 'WebApplication',
+				'@id': `${siteUrl}#app`,
+				name: 'Days Until',
+				url: siteUrl,
+				description:
+					'Calculate calendar days and business days until or since a date, choose upcoming holidays, and share a countdown link.',
+				applicationCategory: 'UtilitiesApplication',
+				operatingSystem: 'Any',
+				isAccessibleForFree: true,
+				isPartOf: { '@id': websiteId },
+				image: `${siteUrl}og-image.jpg`,
+				author
+			}
+		]
+	});
 	let shareMessage = $state('');
 	/** @type {ReturnType<typeof setTimeout> | undefined} */
 	let shareTimeout;
@@ -96,13 +101,13 @@
 	<!-- JSON-LD values come from fixed metadata and the validated date, with HTML characters escaped. -->
 	<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 	{@html structuredDataScript}
-	<title>{pageTitle}</title>
-	<meta name="description" content={pageDescription} />
+	<title>{pageMeta.title}</title>
+	<meta name="description" content={pageMeta.description} />
 	<link rel="canonical" href={canonicalUrl} />
 
 	<meta property="og:url" content={canonicalUrl} />
-	<meta property="og:title" content={pageTitle} />
-	<meta property="og:description" content={pageDescription} />
+	<meta property="og:title" content={pageMeta.title} />
+	<meta property="og:description" content={pageMeta.description} />
 	<meta property="og:image" content={ogImageUrl} />
 	<meta property="og:image:width" content="1200" />
 	<meta property="og:image:height" content="630" />

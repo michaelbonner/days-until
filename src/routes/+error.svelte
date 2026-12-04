@@ -2,11 +2,23 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 
+	import { jsonLdScript, websiteId } from '#lib/structuredData.ts';
+
 	const isNotFound = page.status === 404;
+	const title = `${isNotFound ? 'Page Not Found' : `Error ${page.status}`} | Days Until`;
+	const structuredDataScript = jsonLdScript({
+		'@type': 'WebPage',
+		name: title,
+		inLanguage: 'en',
+		isPartOf: { '@id': websiteId }
+	});
 </script>
 
 <svelte:head>
-	<title>{isNotFound ? 'Page Not Found' : `Error ${page.status}`} | Days Until</title>
+	<title>{title}</title>
+	<!-- JSON-LD contains only the fixed error title, with HTML characters escaped. -->
+	<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+	{@html structuredDataScript}
 </svelte:head>
 
 <div class="text-center">
