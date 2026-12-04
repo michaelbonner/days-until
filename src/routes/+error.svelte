@@ -62,7 +62,9 @@
 						We ran into an unexpected problem. Please try again in a moment.
 					{/if}
 				</p>
-				<a class="share-button" href={resolve('/')}>Back to today’s countdown<span>→</span></a>
+				<a class="share-button" href={resolve('/')}>
+					Back to today’s countdown<span aria-hidden="true">→</span>
+				</a>
 				<button class="error-back" type="button" onclick={() => history.back()}>Go back</button>
 			</div>
 		</section>
@@ -80,7 +82,7 @@
 		display: flex;
 		align-items: center;
 		gap: 8px;
-		font-size: 10px;
+		font-size: 11px;
 		font-weight: 700;
 		letter-spacing: 1.9px;
 		color: #5c6350;
@@ -120,6 +122,7 @@
 		background: #f2f3ec;
 	}
 	footer {
-		color: #6f7363;
+		color: #686c5c;
+		font-size: 12px;
 	}
 </style>
