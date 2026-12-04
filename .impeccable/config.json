@@ -1,0 +1,32 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "lato",
+        "createdAt": "2026-12-04T23:45:15.736Z",
+        "reason": "Claude: Lato is the site's existing brand font from src/styles/tailwind.css, which the error pages match on purpose"
+      },
+      {
+        "rule": "wide-tracking",
+        "value": "*",
+        "files": [
+          "src/error.html"
+        ],
+        "createdAt": "2026-12-04T23:46:36.552Z",
+        "reason": "Agent review: reported line is the short uppercase ERROR status label, the explicitly permitted use of wide tracking."
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "src/error.html"
+        ],
+        "createdAt": "2026-12-04T23:46:36.565Z",
+        "reason": "Agent review: task explicitly requires matching the existing sage editorial palette; cream background is inherited from src/styles/tailwind.css."
+      }
+    ]
+  }
+}
