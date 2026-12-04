@@ -50,7 +50,7 @@
 		</svg>
 	</div>
 
-	<p class="mt-8 text-sm font-medium text-slate-500">{page.status}</p>
+	<p class="mt-8 text-sm font-medium text-slate-600">{page.status}</p>
 
 	<h1 class="mt-2 text-3xl font-black lg:text-4xl">
 		{#if isNotFound}
