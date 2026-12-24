@@ -4,8 +4,9 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="robots" content="noindex" />
-		<meta name="theme-color" content="#f7f6f0" />
-		<meta name="color-scheme" content="light only" />
+		<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f6f0" />
+		<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121411" />
+		<meta name="color-scheme" content="light dark" />
 		<link rel="icon" href="/favicon.png" />
 		<title>Error %sveltekit.status% | Days Until</title>
 		<script type="application/ld+json">
@@ -177,6 +178,69 @@
 				}
 				.panel-side {
 					padding: 35px 32px;
+				}
+			}
+			@media (prefers-color-scheme: dark) {
+				html {
+					background: #121411;
+					color: #f3f4ef;
+				}
+				header,
+				footer {
+					border-color: rgba(255, 255, 255, 0.09);
+				}
+				.wordmark span,
+				.dot {
+					color: #95b078;
+				}
+				main {
+					border-color: rgba(255, 255, 255, 0.08);
+					background: #1a1d18;
+					box-shadow: none;
+				}
+				.panel-main {
+					background: #1a1d18;
+					border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+				}
+				.panel-side {
+					background: #1a1d18;
+				}
+				.eyebrow,
+				footer {
+					color: #98a08f;
+				}
+				.caption,
+				.lede {
+					color: #b7beb0;
+				}
+				h1 {
+					color: #f3f4ef;
+				}
+				.btn-primary {
+					border-color: #e3e8dc;
+					background: #e3e8dc;
+					color: #161a14;
+				}
+				.btn-primary:hover {
+					border-color: #c9d1bf;
+					background: #c9d1bf;
+				}
+				.btn-secondary {
+					border-color: rgba(255, 255, 255, 0.16);
+					color: #f3f4ef;
+				}
+				.btn-secondary:hover {
+					background: rgba(255, 255, 255, 0.06);
+				}
+				.btn:focus-visible,
+				a:focus-visible {
+					outline-color: #95b078;
+				}
+				@media (min-width: 641px) {
+					.panel-main {
+						border-bottom: 0;
+						border-right: 1px solid rgba(255, 255, 255, 0.08);
+					}
 				}
 			}
 		</style>

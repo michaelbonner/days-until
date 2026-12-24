@@ -125,4 +125,22 @@
 		color: #686c5c;
 		font-size: 12px;
 	}
+	/* Needed so dark overrides match the specificity of this component's scoped light rules. */
+	@media (prefers-color-scheme: dark) {
+		.error-eyebrow,
+		footer {
+			color: #98a08f;
+		}
+		.error-caption,
+		.error-message {
+			color: #b7beb0;
+		}
+		.error-back {
+			border-color: rgba(255, 255, 255, 0.16);
+			color: #f3f4ef;
+		}
+		.error-back:hover {
+			background: rgba(255, 255, 255, 0.06);
+		}
+	}
 </style>
