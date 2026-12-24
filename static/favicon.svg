@@ -1,6 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#e9eddf"/>
-  <rect x="15" y="17" width="34" height="34" rx="5" fill="#f7f6f0" stroke="#303d2b" stroke-width="3"/>
-  <path d="M15 27h34M24 13v8M40 13v8" fill="none" stroke="#303d2b" stroke-width="3" stroke-linecap="round"/>
-  <g fill="#799160"><rect x="23" y="33" width="6" height="6" rx="1"/><rect x="35" y="33" width="6" height="6" rx="1"/><rect x="23" y="43" width="6" height="4" rx="1"/><rect x="35" y="43" width="6" height="4" rx="1"/></g>
+  <style>
+    .bg { fill: #e9eddf; }
+    .cal { fill: #f7f6f0; stroke: #303d2b; }
+    .line { stroke: #303d2b; }
+    .dots { fill: #799160; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #1a1d18; }
+      .cal { fill: #121411; stroke: #d5dacd; }
+      .line { stroke: #d5dacd; }
+      .dots { fill: #95b078; }
+    }
+  </style>
+  <rect class="bg" width="64" height="64" rx="14"/>
+  <rect class="cal" x="15" y="17" width="34" height="34" rx="5" stroke-width="3"/>
+  <path class="line" d="M15 27h34M24 13v8M40 13v8" fill="none" stroke-width="3" stroke-linecap="round"/>
+  <g class="dots"><rect x="23" y="33" width="6" height="6" rx="1"/><rect x="35" y="33" width="6" height="6" rx="1"/><rect x="23" y="43" width="6" height="4" rx="1"/><rect x="35" y="43" width="6" height="4" rx="1"/></g>
 </svg>

@@ -585,3 +585,126 @@ main {
 		padding-top: 28px;
 	}
 }
+@media (prefers-color-scheme: dark) {
+	:root {
+		color: #f3f4ef;
+		background: #121411;
+	}
+	button:focus-visible,
+	a:focus-visible,
+	input:focus-visible {
+		outline-color: #95b078;
+	}
+	.site-header,
+	footer {
+		border-color: rgba(255, 255, 255, 0.09);
+	}
+	.brand-dot,
+	.number-dot,
+	.business-number,
+	.occasion-arrow {
+		color: #95b078;
+	}
+	.brand-icon {
+		border-color: #d5dacd;
+		color: #d5dacd;
+	}
+	.brand-icon i,
+	.status-dot {
+		background: #95b078;
+	}
+	.header-note,
+	.eyebrow,
+	.intro > p:last-child,
+	.edition,
+	.card-bottom,
+	.control-description,
+	.business-count div span,
+	.share-hint,
+	.section-heading > p,
+	.date-tile > span,
+	.occasion-info > span,
+	footer,
+	.footer-brand {
+		color: #98a08f;
+	}
+	.today,
+	.count-caption > span,
+	.count-date,
+	.date-field label {
+		color: #b7beb0;
+	}
+	h1,
+	h2,
+	h3,
+	.section-heading h2 span {
+		color: #f3f4ef;
+	}
+	.card-top h1 {
+		color: #98a08f;
+	}
+	.countdown {
+		border-color: rgba(255, 255, 255, 0.08);
+		background: #1a1d18;
+		box-shadow: none;
+	}
+	.countdown-main {
+		background: #1a1d18;
+		border-right: 1px solid rgba(255, 255, 255, 0.08);
+	}
+	.card-bottom {
+		border-top-color: rgba(255, 255, 255, 0.08);
+	}
+	.countdown-controls {
+		background: #1a1d18;
+	}
+	.date-field input {
+		background: #121411;
+		border-color: #5f6459;
+		color: #f3f4ef;
+		color-scheme: dark;
+	}
+	.share-button {
+		background: #e3e8dc;
+		color: #161a14;
+		border-color: #e3e8dc;
+	}
+	.share-button:hover {
+		background: #c9d1bf;
+		border-color: #c9d1bf;
+	}
+	.occasion {
+		border-color: rgba(255, 255, 255, 0.08);
+		background: #1a1d18;
+		box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+	}
+	.occasion:hover {
+		background: #222620;
+		border-color: rgba(149, 176, 120, 0.45);
+	}
+	.occasion.active {
+		background: #22281f;
+		border-color: #7d9663;
+	}
+	.date-tile {
+		border-color: rgba(255, 255, 255, 0.08);
+		background: #131612;
+	}
+	.toast {
+		background: #242921;
+		color: #f3f4ef;
+		border: 1px solid rgba(255, 255, 255, 0.12);
+		box-shadow: none;
+	}
+	.alert {
+		background: #2b2416;
+		color: #f2dfb8;
+		border: 1px solid rgba(242, 223, 184, 0.22);
+	}
+	@media (max-width: 640px) {
+		.countdown-main {
+			border-right: 0;
+			border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+		}
+	}
+}
